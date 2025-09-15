@@ -5,10 +5,9 @@ import jakarta.persistence.Id;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
-@Entity
 @Data
 public class LeaveBalanceDto {
-    @Id
+//    @Id
     @NotNull(message =(" id can not null"))
     @Min(0)
     private int id;

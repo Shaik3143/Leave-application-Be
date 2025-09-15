@@ -11,11 +11,11 @@ public class LeaveBalance {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    @Column(name="Emp_Id")
-    private int emp_id;
-    @Column(name = "Employee Name")
+    @Column(name="EmployeeId")
+    private int employeeId;
+    @Column(name = "EmployeeName")
     private String employeeName;
-    @Column(name = "Leave Type")
+    @Column(name = "LeaveType")
     private String leaveType;
     @Column(name = "Total leaves")
     private int totalLeaves;

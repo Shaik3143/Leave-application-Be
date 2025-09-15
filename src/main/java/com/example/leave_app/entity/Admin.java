@@ -1,27 +1,27 @@
 package com.example.leave_app.entity;
 
-import jakarta.annotation.Nullable;
-import jakarta.persistence.*;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import lombok.Data;
 
 @Entity
-@Table(name="adminPanel")
+@Data
+@Table(name="Admin")
 public class Admin {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
-//    @Column (name="EmpolyeeName")
-//    private String employeeName;
-    @Column(name="LeaveType")
-    private String leaveType;
-    @Column(name="Start Date")
-    private Date startDate;
-    @Column (name="End Date")
-    private Date endDate;
-//    @Column(name="IsPaid")
-//    private boolean isPaid;
-    @Column (name="Status", nullable = false)
-    private String status;
+    private Integer employeeId;
 
+    @Column(nullable = false)
+    private String employeeName;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String role;
+
+    @Column(nullable = false)
+    private String password;
 }

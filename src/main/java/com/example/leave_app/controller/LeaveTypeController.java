@@ -21,23 +21,23 @@ public class LeaveTypeController {
         return leaveTypeService.getAll();
     }
 
-    @GetMapping("/{id}")
-    public LeaveTypes getById(@PathVariable Long id) {
-        return leaveTypeService.getById(id);
-    }
+//    @GetMapping("/{id}")
+//    public LeaveTypes getById(@PathVariable Long id) {
+//        return leaveTypeService.getById(id);
+//    }
 
     @PostMapping
     public LeaveTypes create(@RequestBody LeaveTypes leaveType) {
         return leaveTypeService.create(leaveType);
     }
-
-    @PutMapping("/{id}")
-    public LeaveTypes update(@PathVariable Long id, @RequestBody LeaveTypes updatedLeaveType) {
-        return leaveTypeService.update(id, updatedLeaveType);
-    }
-
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        leaveTypeService.delete(id);
-    }
+//
+//    @PutMapping("/{id}")
+//    public LeaveTypes update(@PathVariable Long id, @RequestBody LeaveTypes updatedLeaveType) {
+//        return leaveTypeService.update(id, updatedLeaveType);
+//    }
+//
+//    @DeleteMapping("/{id}")
+//    public void delete(@PathVariable Long id) {
+//        leaveTypeService.delete(id);
+//    }
 }

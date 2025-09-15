@@ -1,11 +1,11 @@
+
 package com.example.leave_app.service;
 
-import com.example.leave_app.dto.AdminDto;
 import com.example.leave_app.dto.LeaveRequestDto;
-import com.example.leave_app.entity.Admin;
 import com.example.leave_app.entity.LeaveRequest;
 import com.example.leave_app.mapper.AdminMapper;
-import com.example.leave_app.repository.AdminRepository;
+import com.example.leave_app.mapper.LeaveRequestMapper;
+import com.example.leave_app.repository.LeaveRequestRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,31 +14,38 @@ import java.util.stream.Collectors;
 
 @Service
 public class AdminService {
-    private final AdminRepository adminRepository;
+
+    private final LeaveRequestRepository leaveRequestRepository;
+    private final LeaveRequestMapper leaveRequestMapper;
     private final AdminMapper adminMapper;
 
-    @Autowired(required = true)
-    public AdminService(AdminRepository adminRepository, AdminMapper adminMapper) {
-        this.adminRepository = adminRepository;
+    @Autowired
+    public AdminService(LeaveRequestRepository leaveRequestRepository,
+                        LeaveRequestMapper leaveRequestMapper, AdminMapper adminMapper) {
+        this.leaveRequestRepository = leaveRequestRepository;
+        this.leaveRequestMapper = leaveRequestMapper;
         this.adminMapper = adminMapper;
     }
 
-    public AdminDto save(AdminDto dto) {
-        Admin entity = adminMapper.toEntity(dto);
-        Admin saved = adminRepository.save(entity);
-        return adminMapper.toDto(saved);
+    public LeaveRequestDto approveLeave(Integer leaveId) {
+        return updateStatus(leaveId, "APPROVED");
     }
-    public List<AdminDto> getAllLeaves(){
-             return  adminRepository.findAll()
-                     .stream()
-                .map(adminMapper::toDto)
+    public LeaveRequestDto rejectLeave(Integer leaveId) {
+        return updateStatus(leaveId, "REJECT");
+    }
+    private LeaveRequestDto updateStatus(Integer leaveId, String status) {
+        LeaveRequest leave = leaveRequestRepository.findById(leaveId)
+                .orElseThrow(() -> new RuntimeException("Leave not found"));
+
+        leave.setStatus(status);
+        LeaveRequest updated = leaveRequestRepository.save(leave);
+        return leaveRequestMapper.toDto(updated);
+    }
+    public List<LeaveRequestDto> getAllLeaves() {
+        return leaveRequestRepository.findAll()
+                .stream()
+                .map(leaveRequestMapper::toDto)
                 .collect(Collectors.toList());
     }
-
-
-    public AdminDto approveLeave(Integer id, boolean approve) {
-          return adminRepository.findById(id)
-                  .map(adminMapper::toDto)
-                .orElseThrow(() -> new RuntimeException("Leave not found"));
-    }
 }
+

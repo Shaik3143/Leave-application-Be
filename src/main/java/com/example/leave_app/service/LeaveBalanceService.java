@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 
 @Service
 public class LeaveBalanceService {
-
     private final LeaveBalanceRepository leaveBalanceRepository;
     private final LeaveBalanceMapper leaveBalanceMapper;
 
@@ -21,23 +20,35 @@ public class LeaveBalanceService {
     }
 
     public LeaveBalanceDto save(LeaveBalanceDto dto){
-        LeaveBalance entity=leaveBalanceMapper.toEntity(dto);
-        LeaveBalance saved=leaveBalanceRepository.save(entity);
+        LeaveBalance entity = leaveBalanceMapper.toEntity(dto);
+        LeaveBalance saved = leaveBalanceRepository.save(entity);
         return leaveBalanceMapper.toDto(saved);
     }
-    public List<LeaveBalance> getBalancesForEmployee(Integer emp_id) {
-        return leaveBalanceRepository.findByEmployeeId(emp_id);
+
+    public List<LeaveBalanceDto> getBalancesForEmployee(Integer empId) {
+        return leaveBalanceRepository.findByEmployeeId(empId)
+                .stream()
+                .map(leaveBalanceMapper::toDto)
+                .collect(Collectors.toList());
     }
 
-    public void updateLeaveBalance(Integer emp_id, String leaveType, int daysTaken) {
-        LeaveBalance balance = leaveBalanceRepository.findByEmployeeId(emp_id)
+    public void updateLeaveBalance(Integer empId, String leaveType, int daysTaken) {
+        LeaveBalance balance = leaveBalanceRepository.findByEmployeeId(empId)
                 .stream()
-                .filter(b -> b.getLeaveType().equals(leaveType))
+                .filter(b -> b.getLeaveType().equalsIgnoreCase(leaveType))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new RuntimeException("Leave type " + leaveType + " not found for employee " + empId));
+
+        if (balance.getUsedLeaves() + daysTaken > balance.getTotalLeaves()) {
+            throw new RuntimeException("Insufficient leave balance for " + leaveType);
+        }
+
         balance.setUsedLeaves(balance.getUsedLeaves() + daysTaken);
         balance.setRemainingLeaves(balance.getTotalLeaves() - balance.getUsedLeaves());
+
         leaveBalanceRepository.save(balance);
     }
-
 }
+
+
+
